@@ -1,3 +1,14 @@
 baseURL = 'https://arrebole.github.io'
 languageCode = 'zh-cn'
 title = "Arrebole's Blog"
+
+# 启用分类
+[taxonomies]
+  category = "categories"
+
+# 菜单配置
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
