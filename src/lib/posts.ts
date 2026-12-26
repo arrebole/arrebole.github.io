@@ -3,9 +3,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 type Post = CollectionEntry<'posts'>;
 type Section = CollectionEntry<'sections'>;
 
-// 没有 weight 的排在最后
-const byWeight = (a: Post | Section, b: Post | Section) =>
-  (a.data.weight || Number.MAX_SAFE_INTEGER) - (b.data.weight || Number.MAX_SAFE_INTEGER);
+const byIndex = (a: Post | Section, b: Post | Section) =>
+  (a.data.index ?? Number.MAX_SAFE_INTEGER) - (b.data.index ?? Number.MAX_SAFE_INTEGER);
 
 const time = (post: Post) => post.data.date?.getTime() ?? 0;
 
@@ -18,10 +17,10 @@ export function getPublishedPosts() {
   return getCollection('posts', (post) => !post.data.draft && time(post) <= now);
 }
 
-/** 首页目录：分类 → 专栏（按 weight）→ 文章（按日期，再按 weight） */
+/** 专栏和文章按 index 升序，文章同序时按日期升序。分类按首次出现的顺序排列。 */
 export async function getDirectory() {
   const posts = await getPublishedPosts();
-  const sections = (await getCollection('sections')).sort(byWeight);
+  const sections = (await getCollection('sections')).sort(byIndex);
   const ids = new Set(sections.map((s) => s.id));
   const orphan = posts.find((p) => !ids.has(sectionId(p)));
   if (orphan) {
@@ -30,7 +29,7 @@ export async function getDirectory() {
     );
   }
 
-  const names = [...new Set(sections.map((s) => s.data.category))].sort();
+  const names = [...new Set(sections.map((s) => s.data.category))];
 
   return names.map((name) => ({
     name,
@@ -40,7 +39,7 @@ export async function getDirectory() {
         title: s.data.title,
         posts: posts
           .filter((p) => sectionId(p) === s.id)
-          .sort((a, b) => time(a) - time(b) || byWeight(a, b)),
+          .sort((a, b) => byIndex(a, b) || time(a) - time(b)),
       })),
   }));
 }

@@ -11,7 +11,7 @@ const sections = defineCollection({
   schema: z.object({
     title: z.string(),
     category: z.string(),
-    weight: z.number().optional(),
+    index: z.number().optional(),
   }),
 });
 
@@ -26,7 +26,7 @@ const posts = defineCollection({
     title: z.string(),
     heading: z.string().optional(),
     date: z.coerce.date().optional(),
-    weight: z.number().optional(),
+    index: z.number().optional(),
     draft: z.boolean().default(false),
   }),
 });

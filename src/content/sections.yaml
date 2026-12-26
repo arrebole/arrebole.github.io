@@ -1,27 +1,35 @@
-# 专栏列表。id 为 src/content/ 下的目录路径（英文小写），weight 越小越靠前
+# 专栏列表。id 为 src/content/ 下的目录路径（英文小写），index 越小越靠前
 - id: 道/老子
   title: 老子
   category: 道
-  weight: 1
+  index: 1
 
 - id: 道/庄子
   title: 庄子
   category: 道
-  weight: 2
+  index: 2
 
 - id: 道/资本论
   title: 资本论
   category: 道
-  weight: 3
+  index: 3
+
+- id: 计算机/漏洞分析
+  title: 漏洞分析
+  category: 计算机
+  index: 4
+
+- id: 计算机/编程语言/go
+  title: GO编程语言
+  category: 计算机
+  index: 5
 
 - id: 物理/地球公转轨迹
   title: 地球公转轨迹
   category: 物理
-
-- id: 计算机/go编程语言
-  title: GO编程语言
-  category: 计算机
+  index: 6
 
 - id: 金融/行情分析
   title: 指数行情分析
   category: 金融
+  index: 7
