@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_TITLE } from '../consts';
+import { formatDate, getDirectory } from '../lib/posts';
+
+const directory = await getDirectory();
+---
+
+<Base title={SITE_TITLE}>
+  <header class="blog-center blog-p1"></header>
+
+  <article class="blog-center blog-p1">
+    <div class="category-list">
+      {directory.map((category) => (
+        <section class="blog-m-2">
+          <h3>{category.name}</h3>
+          {category.sections.map((section) => (
+            <ul>
+              <li class="ml-2">
+                <span class="f-18">{section.title}</span>
+                <ul>
+                  {section.posts.map((post) => (
+                    <li>
+                      <h4 class="f-14">
+                        <a href={encodeURI(`/${post.id}/`)} target="_blank">{post.data.title}</a>
+                        {' '}
+                        <span class="page-date">
+                          {post.data.date && `(${formatDate(post.data.date)})`}
+                        </span>
+                      </h4>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            </ul>
+          ))}
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>
